@@ -1,0 +1,29 @@
+:root {
+  color-scheme: dark;
+}
+
+/* Small helper utilities (kept minimal; Tailwind handles most styling) */
+.glass {
+  background: rgba(10, 10, 14, 0.45);
+  backdrop-filter: blur(10px);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.grain {
+  background-image: radial-gradient(rgba(255, 250, 240, 0.11) 1px, transparent 1px),
+    radial-gradient(rgba(255, 250, 240, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px, 36px 36px;
+  background-position: 0 0, 8px 10px;
+  mask-image: radial-gradient(circle at 30% 20%, black 20%, transparent 65%);
+}
+
