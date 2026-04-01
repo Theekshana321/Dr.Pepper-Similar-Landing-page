@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dr Pepper Inspired Marketing Site</title>
+    <meta
+      name="description"
+      content="A bold, retro-modern marketing landing page inspired by the energy of a classic soda brand."
+    />
+
+    <!-- Fonts: vintage-feeling headline + clean body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              maroon: {
+                950: "#1a0a0c",
+                900: "#2a0e12",
+                800: "#4a131b",
+                700: "#6b1623",
+                600: "#8a1a2c",
+                500: "#a41e34",
+              },
+              cream: {
+                50: "#fffaf0",
+                100: "#fff3dd",
+                200: "#fde6bf",
+              },
+              ink: {
+                900: "#0b0b0f",
+                800: "#141420",
+              },
+            },
+            fontFamily: {
+              display: ["Fraunces", "ui-serif", "Georgia", "serif"],
+              body: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              soft: "0 12px 30px rgba(0,0,0,.18)",
+              glow: "0 18px 60px rgba(164,30,52,.28)",
+            },
+            keyframes: {
+              floaty: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-10px)" },
+              },
+              popIn: {
+                "0%": { transform: "scale(.98)", opacity: 0 },
+                "100%": { transform: "scale(1)", opacity: 1 },
+              },
+              bubbleUp: {
+                "0%": { transform: "translateY(0) scale(.9)", opacity: 0 },
+                "10%": { opacity: 0.55 },
+                "100%": { transform: "translateY(-140px) scale(1.1)", opacity: 0 },
+              },
+            },
+            animation: {
+              floaty: "floaty 5s ease-in-out infinite",
+              popIn: "popIn .5s ease-out both",
+              bubbleUp: "bubbleUp 3.4s ease-out forwards",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      /* Small helper utilities (kept minimal; Tailwind handles most styling) */
+      .glass {
+        background: rgba(10, 10, 14, 0.45);
+        backdrop-filter: blur(10px);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 700ms ease, transform 700ms ease;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .grain {
+        background-image: radial-gradient(
+            rgba(255, 250, 240, 0.11) 1px,
+            transparent 1px
+          ),
+          radial-gradient(rgba(255, 250, 240, 0.06) 1px, transparent 1px);
+        background-size: 22px 22px, 36px 36px;
+        background-position: 0 0, 8px 10px;
+        mask-image: radial-gradient(circle at 30% 20%, black 20%, transparent 65%);
+      }
+    </style>
+  </head>
+
+  <body class="font-body bg-ink-900 text-cream-50 antialiased">
+    <!-- Sticky Navbar -->
+    <header
+      class="fixed inset-x-0 top-0 z-50 border-b border-white/10 glass"
+      role="banner"
+    >
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <a href="#top" class="group inline-flex items-center gap-2">
+          <span
+            class="grid h-9 w-9 place-items-center rounded-xl bg-maroon-600 text-cream-50 shadow-soft ring-1 ring-white/10 transition group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          >
+            DP
+          </span>
+          <span class="font-display text-lg tracking-tight">
+            Pepper Pop Co.
+          </span>
+        </a>
+
+        <div class="hidden items-center gap-6 md:flex">
+          <a class="text-cream-100/80 hover:text-cream-50" href="#about">About</a>
+          <a class="text-cream-100/80 hover:text-cream-50" href="#products"
+            >Products</a
+          >
+          <a class="text-cream-100/80 hover:text-cream-50" href="#why">Why Us</a>
+          <a class="text-cream-100/80 hover:text-cream-50" href="#interactive"
+            >Flavors</a
+          >
+          <a class="text-cream-100/80 hover:text-cream-50" href="#reviews"
+            >Reviews</a
+          >
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="#products"
+            class="hidden rounded-xl bg-cream-50 px-4 py-2 text-sm font-semibold text-ink-900 shadow-soft ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:bg-cream-100 md:inline-flex"
+          >
+            Explore Flavors
+          </a>
+          <button
+            id="mobileMenuBtn"
+            class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-cream-50 hover:bg-white/10 md:hidden"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <span class="text-sm font-semibold">Menu</span>
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobileMenu" class="hidden border-t border-white/10 md:hidden">
+        <div class="mx-auto max-w-6xl px-4 py-3">
+          <div class="grid gap-2">
+            <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="#about"
+              >About</a
+            >
+            <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="#products"
+              >Products</a
+            >
+            <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="#why"
+              >Why Choose Us</a
+            >
+            <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="#interactive"
+              >Flavor Selector</a
+            >
+            <a class="rounded-lg px-3 py-2 hover:bg-white/10" href="#reviews"
+              >Testimonials</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page wrapper -->
+    <main id="top" class="pt-20">
+      <!-- Hero -->
+      <section
+        class="relative overflow-hidden"
+        aria-label="Hero"
+        style="scroll-margin-top: 92px"
+      >
+        <div
+          class="absolute inset-0 bg-[radial-gradient(900px_circle_at_20%_10%,rgba(164,30,52,.45),transparent_55%),radial-gradient(900px_circle_at_85%_35%,rgba(255,243,221,.16),transparent_55%),radial-gradient(800px_circle_at_60%_110%,rgba(107,22,35,.35),transparent_60%)]"
+        ></div>
+        <div class="absolute inset-0 grain opacity-70"></div>
+
+        <!-- Bubble layer (JS will inject bubbles here) -->
+        <div
+          id="bubbleLayer"
+          class="pointer-events-none absolute inset-0 overflow-hidden"
+          aria-hidden="true"
+        ></div>
+
+        <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+          <div class="grid items-center gap-12 md:grid-cols-2">
+            <div class="reveal">
+              <p
+                class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold tracking-wide text-cream-100/80"
+              >
+                Retro energy • Modern refresh
+              </p>
+
+              <h1
+                class="mt-5 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-cream-50 md:text-6xl"
+              >
+                There’s Nothing Like a Dr Pepper
+              </h1>
+
+              <p class="mt-5 max-w-xl text-base leading-relaxed text-cream-100/80">
+                A bold, layered sip with a playful twist—crafted to feel classic
+                and surprising at the same time. Discover a flavor story that
+                doesn’t fit in a single note.
+              </p>
+
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href="#products"
+                  class="rounded-xl bg-maroon-600 px-5 py-3 text-sm font-semibold text-cream-50 shadow-glow ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:bg-maroon-500"
+                >
+                  Explore Flavors
+                </a>
+                <a
+                  href="#about"
+                  class="rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-cream-50 shadow-soft transition hover:-translate-y-0.5 hover:bg-white/10"
+                >
+                  Our Story
+                </a>
+              </div>
+
+              <div class="mt-10 grid max-w-xl grid-cols-3 gap-3">
+                <div
+                  class="rounded-2xl border border-white/10 bg-white/5 p-4 shadow-soft"
+                >
+                  <p class="text-xs font-semibold text-cream-100/70">Blend</p>
+                  <p class="mt-1 font-display text-2xl">23-ish</p>
+                  <p class="mt-1 text-xs text-cream-100/70">notes of delight</p>
+                </div>
+                <div
+                  class="rounded-2xl border border-white/10 bg-white/5 p-4 shadow-soft"
+                >
+                  <p class="text-xs font-semibold text-cream-100/70">Vibe</p>
+                  <p class="mt-1 font-display text-2xl">Bold</p>
+                  <p class="mt-1 text-xs text-cream-100/70">sweet • spiced</p>
+                </div>
+                <div
+                  class="rounded-2xl border border-white/10 bg-white/5 p-4 shadow-soft"
+                >
+                  <p class="text-xs font-semibold text-cream-100/70">Finish</p>
+                  <p class="mt-1 font-display text-2xl">Crisp</p>
+                  <p class="mt-1 text-xs text-cream-100/70">clean sparkle</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero mock product -->
+            <div class="reveal">
+              <div
+                class="relative mx-auto max-w-md rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 p-6 shadow-soft"
+              >
+                <div
+                  class="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-maroon-600/30 blur-3xl"
+                  aria-hidden="true"
+                ></div>
+                <div
+                  class="absolute -bottom-10 -left-10 h-48 w-48 rounded-full bg-cream-100/10 blur-3xl"
+                  aria-hidden="true"
+                ></div>
+
+                <div class="flex items-center justify-between">
+                  <p class="text-sm font-semibold text-cream-50">Signature Fizz</p>
+                  <span
+                    class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-cream-100/80"
+                    >Limited glow</span
+                  >
+                </div>
+
+                <div class="mt-6 grid gap-4">
+                  <div
+                    class="relative overflow-hidden rounded-3xl border border-white/10 bg-maroon-900/40 p-6 shadow-soft"
+                  >
+                    <div
+                      class="absolute inset-0 bg-[radial-gradient(600px_circle_at_30%_20%,rgba(255,243,221,.18),transparent_55%),radial-gradient(700px_circle_at_70%_80%,rgba(164,30,52,.35),transparent_55%)]"
+                      aria-hidden="true"
+                    ></div>
+                    <div class="relative">
+                      <div class="flex items-start justify-between gap-4">
+                        <div>
+                          <p class="text-xs font-semibold text-cream-100/70">
+                            Featured
+                          </p>
+                          <p class="mt-1 font-display text-3xl">Maroon Classic</p>
+                          <p class="mt-2 text-sm text-cream-100/80">
+                            Sweet spice, dark cherry vibes, and a bright sparkle.
+                          </p>
+                        </div>
+                        <div
+                          class="grid h-20 w-14 place-items-center rounded-2xl border border-white/10 bg-white/5 shadow-soft"
+                        >
+                          <div
+                            class="h-14 w-10 rounded-xl bg-gradient-to-b from-cream-100/40 via-white/10 to-maroon-600/30 ring-1 ring-white/10"
+                            aria-hidden="true"
+                          ></div>
+                        </div>
+                      </div>
+
+                      <div class="mt-5 flex items-center gap-3">
+                        <div class="h-2 w-2 rounded-full bg-cream-100/80"></div>
+                        <p class="text-xs font-semibold text-cream-100/70">
+                          Smooth + bright finish
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-4">
+                    <div
+                      class="rounded-2xl border border-white/10 bg-white/5 p-4 shadow-soft"
+                    >
+                      <p class="text-xs font-semibold text-cream-100/70">Best with</p>
+                      <p class="mt-1 font-display text-lg">Ice + lime</p>
+                    </div>
+                    <div
+                      class="rounded-2xl border border-white/10 bg-white/5 p-4 shadow-soft"
+                    >
+                      <p class="text-xs font-semibold text-cream-100/70">Moment</p>
+                      <p class="mt-1 font-display text-lg">Late-night movie</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section
+        id="about"
+        class="mx-auto max-w-6xl px-4 py-16 md:py-20"
+        style="scroll-margin-top: 92px"
+      >
+        <div class="grid gap-10 md:grid-cols-2 md:items-center">
+          <div class="reveal">
+            <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">
+              A classic twist, bottled for today
+            </h2>
+            <p class="mt-4 text-cream-100/80 leading-relaxed">
+              Born from the idea that soda could be more than “one flavor,” our
+              story celebrates a layered blend that keeps your taste buds guessing.
+              It’s sweet, it’s spiced, it’s bright—like a playlist where every
+              track somehow works together.
+            </p>
+            <p class="mt-4 text-cream-100/80 leading-relaxed">
+              We nod to the legendary “23 flavors” concept as a guiding vibe: a
+              harmony of notes that feels nostalgic, yet never old.
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div
+                class="rounded-2xl border border-white/10 bg-white/5 p-5 shadow-soft"
+              >
+                <p class="text-xs font-semibold text-cream-100/70">Crafted feel</p>
+                <p class="mt-1 font-display text-xl">Multi-note</p>
+                <p class="mt-2 text-sm text-cream-100/80">
+                  Not a single-note soda—built with contrast and charm.
+                </p>
+              </div>
+              <div
+                class="rounded-2xl border border-white/10 bg-white/5 p-5 shadow-soft"
+              >
+                <p class="text-xs font-semibold text-cream-100/70">Retro-modern</p>
+                <p class="mt-1 font-display text-xl">Icon energy</p>
+                <p class="mt-2 text-sm text-cream-100/80">
+                  Bold color, vintage type, and a clean, modern layout.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <div
+              class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-maroon-700/30 via-white/5 to-cream-100/10 p-7 shadow-soft"
+            >
+              <div
+                class="absolute -right-14 -top-10 h-56 w-56 rounded-full bg-maroon-600/25 blur-3xl"
+                aria-hidden="true"
+              ></div>
+              <div
+                class="absolute -left-20 -bottom-12 h-64 w-64 rounded-full bg-cream-100/10 blur-3xl"
+                aria-hidden="true"
+              ></div>
+              <div class="relative">
+                <p class="text-xs font-semibold text-cream-100/70">
+                  Flavor wheel (inspired)
+                </p>
+                <p class="mt-2 font-display text-2xl">Sweet • Spice • Bright</p>
+
+                <div class="mt-6 grid grid-cols-3 gap-3">
+                  <div class="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+                    <p class="text-xs font-semibold text-cream-100/70">Sweet</p>
+                    <p class="mt-2 text-sm text-cream-100/80">
+                      vanilla, caramel
+                    </p>
+                  </div>
+                  <div class="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+                    <p class="text-xs font-semibold text-cream-100/70">Spice</p>
+                    <p class="mt-2 text-sm text-cream-100/80">
+                      warm bite, peppery
+                    </p>
+                  </div>
+                  <div class="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+                    <p class="text-xs font-semibold text-cream-100/70">Bright</p>
+                    <p class="mt-2 text-sm text-cream-100/80">citrus, cherry</p>
+                  </div>
+                </div>
+
+                <div class="mt-6 rounded-2xl bg-ink-800/70 p-5 ring-1 ring-white/10">
+                  <p class="text-sm font-semibold text-cream-50">
+                    “The best flavors don’t announce themselves— they unfold.”
+                  </p>
+                  <p class="mt-2 text-xs text-cream-100/70">
+                    — A totally real soda philosopher
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products -->
+      <section
+        id="products"
+        class="border-y border-white/10 bg-gradient-to-b from-ink-900 to-maroon-950/30"
+        style="scroll-margin-top: 92px"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
+          <div class="reveal flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">
+                Pick your pour
+              </h2>
+              <p class="mt-3 max-w-2xl text-cream-100/80">
+                A lineup of bold, layered sips—each with its own vibe. (Product
+                variants and descriptions are original placeholders.)
+              </p>
+            </div>
+            <div class="flex gap-2">
+              <span
+                class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-cream-100/80"
+                >Rounded cards</span
+              >
+              <span
+                class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-cream-100/80"
+                >Soft shadows</span
+              >
+            </div>
+          </div>
+
+          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Card template: image block + content -->
+            <article
+              class="reveal group rounded-3xl border border-white/10 bg-white/5 p-5 shadow-soft transition hover:-translate-y-1 hover:bg-white/10"
+            >
+              <div
+                class="relative mb-5 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-maroon-700/35 via-white/5 to-cream-100/10 p-6"
+              >
+                <div class="absolute inset-0 opacity-80 grain"></div>
+                <div class="relative flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-semibold text-cream-100/70">Classic</p>
+                    <p class="mt-1 font-display text-2xl">Maroon Original</p>
+                  </div>
+                  <div
+                    class="h-14 w-10 rounded-xl bg-gradient-to-b from-cream-100/30 via-white/10 to-maroon-600/30 ring-1 ring-white/10 shadow-soft"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+              </div>
+              <p class="text-sm text-cream-100/80">
+                The signature layered sip—sweet, spiced, and sparkling with a crisp
+                finish.
+              </p>
+              <div class="mt-5 flex items-center justify-between">
+                <span
+                  class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-cream-100/80"
+                  >Best seller</span
+                >
+                <a
+                  href="#interactive"
+                  class="text-sm font-semibold text-cream-50 underline decoration-white/30 underline-offset-4 transition group-hover:decoration-white/70"
+                  >Try a profile</a
+                >
+              </div>
+            </article>
+
+            <article
+              class="reveal group rounded-3xl border border-white/10 bg-white/5 p-5 shadow-soft transition hover:-translate-y-1 hover:bg-white/10"
+            >
+              <div
+                class="relative mb-5 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-cream-100/10 via-white/5 to-maroon-700/35 p-6"
+              >
+                <div class="absolute inset-0 opacity-80 grain"></div>
+                <div class="relative flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-semibold text-cream-100/70">Zero</p>
+                    <p class="mt-1 font-display text-2xl">Midnight Zero</p>
+                  </div>
+                  <div
+                    class="h-14 w-10 rounded-xl bg-gradient-to-b from-white/10 via-ink-800/60 to-maroon-600/25 ring-1 ring-white/10 shadow-soft"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+              </div>
+              <p class="text-sm text-cream-100/80">
+                Big flavor, lighter feel—built to keep the layered character
+                front and center.
+              </p>
+              <div class="mt-5 flex items-center justify-between">
+                <span
+                  class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-cream-100/80"
+                  >Clean finish</span
+                >
+                <a
+                  href="#interactive"
+                  class="text-sm font-semibold text-cream-50 underline decoration-white/30 underline-offset-4 transition group-hover:decoration-white/70"
+                  >Try a profile</a
+                >
+              </div>
+            </article>
+
+            <article
+              class="reveal group rounded-3xl border border-white/10 bg-white/5 p-5 shadow-soft transition hover:-translate-y-1 hover:bg-white/10"
+            >
+              <div
+                class="relative mb-5 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-maroon-700/35 via-white/5 to-cream-100/10 p-6"
+              >
+                <div class="absolute inset-0 opacity-80 grain"></div>
+                <div class="relative flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-semibold text-cream-100/70">Cherry</p>
+                    <p class="mt-1 font-display text-2xl">Cherry Spark</p>
+                  </div>
+                  <div
+                    class="h-14 w-10 rounded-xl bg-gradient-to-b from-cream-100/30 via-white/10 to-maroon-600/35 ring-1 ring-white/10 shadow-soft"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+              </div>
+              <p class="text-sm text-cream-100/80">
+                Bright cherry lift with a warm, spiced base. Like a neon sign in a
+                vintage diner window.
+              </p>
+              <div class="mt-5 flex items-center justify-between">
+                <span
+                  class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-cream-100/80"
+                  >Bright note</span
+                >
+                <a
+                  href="#interactive"
+                  class="text-sm font-semibold text-cream-50 underline decoration-white/30 underline-offset-4 transition group-hover:decoration-white/70"
+                  >Try a profile</a
+                >
+              </div>
+            </article>
+
+            <article
+              class="reveal group rounded-3xl border border-white/10 bg-white/5 p-5 shadow-soft transition hover:-translate-y-1 hover:bg-white/10"
+            >
+              <div
+                class="relative mb-5 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-cream-100/10 via-white/5 to-maroon-700/35 p-6"
+              >
+                <div class="absolute inset-0 opacity-80 grain"></div>
+                <div class="relative flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-semibold text-cream-100/70">Vanilla</p>
+                    <p class="mt-1 font-display text-2xl">Vanilla Drift</p>
+                  </div>
+                  <div
+                    class="h-14 w-10 rounded-xl bg-gradient-to-b from-cream-100/35 via-white/10 to-maroon-600/25 ring-1 ring-white/10 shadow-soft"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+              </div>
+              <p class="text-sm text-cream-100/80">
+                Smooth and mellow, with a soft creaminess that rides the sparkle
+                all the way down.
+              </p>
+              <div class="mt-5 flex items-center justify-between">
+                <span
+                  class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-cream-100/80"
+                  >Dessert vibe</span
+                >
+                <a
+                  href="#interactive"
+                  class="text-sm font-semibold text-cream-50 underline decoration-white/30 underline-offset-4 transition group-hover:decoration-white/70"
+                  >Try a profile</a
+                >
+              </div>
+            </article>
+
+            <article
+              class="reveal group rounded-3xl border border-white/10 bg-white/5 p-5 shadow-soft transition hover:-translate-y-1 hover:bg-white/10"
+            >
+              <div
+                class="relative mb-5 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-maroon-700/35 via-white/5 to-cream-100/10 p-6"
+              >
+                <div class="absolute inset-0 opacity-80 grain"></div>
+                <div class="relative flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-semibold text-cream-100/70">Spiced</p>
+                    <p class="mt-1 font-display text-2xl">Pepper Punch</p>
+                  </div>
+                  <div
+                    class="h-14 w-10 rounded-xl bg-gradient-to-b from-white/10 via-maroon-700/45 to-ink-800/40 ring-1 ring-white/10 shadow-soft"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+              </div>
+              <p class="text-sm text-cream-100/80">
+                Extra warm bite up front, balanced by sweet depth and a quick,
+                refreshing snap.
+              </p>
+              <div class="mt-5 flex items-center justify-between">
+                <span
+                  class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-cream-100/80"
+                  >Spice-forward</span
+                >
+                <a
+                  href="#interactive"
+                  class="text-sm font-semibold text-cream-50 underline decoration-white/30 underline-offset-4 transition group-hover:decoration-white/70"
+                  >Try a profile</a
+                >
+              </div>
+            </article>
+
+            <article
+              class="reveal group rounded-3xl border border-white/10 bg-white/5 p-5 shadow-soft transition hover:-translate-y-1 hover:bg-white/10"
+            >
+              <div
+                class="relative mb-5 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-cream-100/10 via-white/5 to-maroon-700/35 p-6"
+              >
+                <div class="absolute inset-0 opacity-80 grain"></div>
+                <div class="relative flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-semibold text-cream-100/70">Caffeine</p>
+                    <p class="mt-1 font-display text-2xl">Late Shift</p>
+                  </div>
+                  <div
+                    class="h-14 w-10 rounded-xl bg-gradient-to-b from-cream-100/25 via-white/10 to-maroon-600/30 ring-1 ring-white/10 shadow-soft"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+              </div>
+              <p class="text-sm text-cream-100/80">
+                A lively sparkle for your schedule—snappy refreshment with classic
+                character.
+              </p>
+              <div class="mt-5 flex items-center justify-between">
+                <span
+                  class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-cream-100/80"
+                  >Everyday</span
+                >
+                <a
+                  href="#interactive"
+                  class="text-sm font-semibold text-cream-50 underline decoration-white/30 underline-offset-4 transition group-hover:decoration-white/70"
+                  >Try a profile</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Choose Us -->
+      <section
+        id="why"
+        class="mx-auto max-w-6xl px-4 py-16 md:py-20"
+        style="scroll-margin-top: 92px"
+      >
+        <div class="reveal">
+          <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">
+            Why choose us
+          </h2>
+          <p class="mt-3 max-w-2xl text-cream-100/80">
+            A soda should be fun, memorable, and refreshingly different. Here’s
+            what we obsess over.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-3">
+          <div
+            class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft"
+          >
+            <div
+              class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-maroon-600/25 ring-1 ring-white/10"
+              aria-hidden="true"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 2c3.2 2.6 5 5.7 5 9.2 0 4.3-3.1 7.8-5 10.8-1.9-3-5-6.5-5-10.8C7 7.7 8.8 4.6 12 2Z"
+                  stroke="rgba(255,250,240,.9)"
+                  stroke-width="1.7"
+                />
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl">Unique flavor blend</h3>
+            <p class="mt-2 text-sm text-cream-100/80">
+              A layered profile that shifts as you sip—sweet, warm, and bright in
+              one smooth pour.
+            </p>
+          </div>
+
+          <div
+            class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft"
+          >
+            <div
+              class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-cream-100/10 ring-1 ring-white/10"
+              aria-hidden="true"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 13c3-2 5.5-2 8 0s5 2 8 0"
+                  stroke="rgba(255,250,240,.9)"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M4 7c3-2 5.5-2 8 0s5 2 8 0"
+                  stroke="rgba(255,250,240,.55)"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M4 19c3-2 5.5-2 8 0s5 2 8 0"
+                  stroke="rgba(255,250,240,.35)"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl">Refreshing experience</h3>
+            <p class="mt-2 text-sm text-cream-100/80">
+              Crisp sparkle, balanced sweetness, and a finish that keeps things
+              light on the tongue.
+            </p>
+          </div>
+
+          <div
+            class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft"
+          >
+            <div
+              class="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-maroon-600/25 ring-1 ring-white/10"
+              aria-hidden="true"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7 20h10M8 20V8.8c0-.6.3-1.2.8-1.5L12 5l3.2 2.3c.5.3.8.9.8 1.5V20"
+                  stroke="rgba(255,250,240,.9)"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M10 11h4M10 14h4"
+                  stroke="rgba(255,250,240,.55)"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl">Iconic brand legacy</h3>
+            <p class="mt-2 text-sm text-cream-100/80">
+              Vintage charm, timeless confidence—made to feel familiar and fresh
+              at once.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Section -->
+      <section
+        id="interactive"
+        class="relative overflow-hidden border-y border-white/10 bg-ink-900"
+        style="scroll-margin-top: 92px"
+      >
+        <div
+          class="absolute inset-0 bg-[radial-gradient(900px_circle_at_15%_50%,rgba(164,30,52,.33),transparent_60%),radial-gradient(900px_circle_at_90%_50%,rgba(255,243,221,.14),transparent_60%)]"
+          aria-hidden="true"
+        ></div>
+
+        <div class="mx-auto max-w-6xl px-4 py-16 md:py-20">
+          <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div class="reveal">
+              <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">
+                Build your flavor vibe
+              </h2>
+              <p class="mt-3 max-w-xl text-cream-100/80">
+                Pick a profile to “tune” the blend. This is a playful selector
+                (vanilla JS) that updates the tasting notes and accent color.
+              </p>
+
+              <div class="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Flavor selector">
+                <button
+                  class="flavor-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-cream-50 hover:bg-white/10"
+                  data-flavor="classic"
+                  aria-pressed="true"
+                >
+                  Classic
+                </button>
+                <button
+                  class="flavor-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-cream-50 hover:bg-white/10"
+                  data-flavor="cherry"
+                  aria-pressed="false"
+                >
+                  Cherry
+                </button>
+                <button
+                  class="flavor-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-cream-50 hover:bg-white/10"
+                  data-flavor="vanilla"
+                  aria-pressed="false"
+                >
+                  Vanilla
+                </button>
+                <button
+                  class="flavor-btn rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-cream-50 hover:bg-white/10"
+                  data-flavor="spiced"
+                  aria-pressed="false"
+                >
+                  Spiced
+                </button>
+              </div>
+            </div>
+
+            <div class="reveal">
+              <div
+                id="flavorPanel"
+                class="rounded-3xl border border-white/10 bg-gradient-to-br from-maroon-700/30 via-white/5 to-cream-100/10 p-7 shadow-soft"
+              >
+                <div class="flex items-start justify-between gap-6">
+                  <div>
+                    <p class="text-xs font-semibold text-cream-100/70">Selected</p>
+                    <h3 id="flavorTitle" class="mt-1 font-display text-3xl">
+                      Classic Blend
+                    </h3>
+                    <p id="flavorDesc" class="mt-3 text-sm text-cream-100/80">
+                      A balanced, layered sip: sweet depth, warm spice, bright
+                      sparkle.
+                    </p>
+                  </div>
+                  <div
+                    id="accentChip"
+                    class="mt-1 h-12 w-12 rounded-2xl bg-maroon-600/60 ring-1 ring-white/10 shadow-soft"
+                    aria-hidden="true"
+                  ></div>
+                </div>
+
+                <div class="mt-7 grid grid-cols-3 gap-3">
+                  <div class="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+                    <p class="text-xs font-semibold text-cream-100/70">Top note</p>
+                    <p id="noteTop" class="mt-2 text-sm text-cream-100/80">bright</p>
+                  </div>
+                  <div class="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+                    <p class="text-xs font-semibold text-cream-100/70">Middle</p>
+                    <p id="noteMid" class="mt-2 text-sm text-cream-100/80">sweet</p>
+                  </div>
+                  <div class="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+                    <p class="text-xs font-semibold text-cream-100/70">Finish</p>
+                    <p id="noteFin" class="mt-2 text-sm text-cream-100/80">crisp</p>
+                  </div>
+                </div>
+
+                <div class="mt-7 flex flex-wrap items-center justify-between gap-3">
+                  <p class="text-xs text-cream-100/70">
+                    Tip: hover anywhere on the page—bubbles drift up faster.
+                  </p>
+                  <button
+                    id="burstBtn"
+                    class="rounded-xl bg-cream-50 px-4 py-2 text-sm font-semibold text-ink-900 shadow-soft transition hover:-translate-y-0.5 hover:bg-cream-100"
+                    type="button"
+                  >
+                    Bubble burst
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section
+        id="reviews"
+        class="mx-auto max-w-6xl px-4 py-16 md:py-20"
+        style="scroll-margin-top: 92px"
+      >
+        <div class="reveal">
+          <h2 class="font-display text-3xl font-extrabold tracking-tight md:text-4xl">
+            Testimonials
+          </h2>
+          <p class="mt-3 max-w-2xl text-cream-100/80">
+            Real people? Maybe. Real enthusiasm? Absolutely.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-3">
+          <figure
+            class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft"
+          >
+            <blockquote class="text-sm text-cream-100/85">
+              “It tastes like a vintage jukebox sounds: warm, bright, and somehow
+              cooler than it has any right to be.”
+            </blockquote>
+            <figcaption class="mt-5 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold text-cream-50">Sam “Fizz” R.</p>
+                <p class="text-xs text-cream-100/70">Retro snack connoisseur</p>
+              </div>
+              <span
+                class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-cream-100/80"
+                >★★★★★</span
+              >
+            </figcaption>
+          </figure>
+
+          <figure
+            class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft"
+          >
+            <blockquote class="text-sm text-cream-100/85">
+              “One sip and my taste buds filed a report: ‘Too fun to be legal.’ I
+              would like to speak to the flavor manager.”
+            </blockquote>
+            <figcaption class="mt-5 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold text-cream-50">Jules T.</p>
+                <p class="text-xs text-cream-100/70">Official bubble inspector</p>
+              </div>
+              <span
+                class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-cream-100/80"
+                >★★★★★</span
+              >
+            </figcaption>
+          </figure>
+
+          <figure
+            class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft"
+          >
+            <blockquote class="text-sm text-cream-100/85">
+              “I tried the Cherry profile and immediately started narrating my day
+              like a noir detective. The vibes are strong.”
+            </blockquote>
+            <figcaption class="mt-5 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold text-cream-50">Casey M.</p>
+                <p class="text-xs text-cream-100/70">Diner booth philosopher</p>
+              </div>
+              <span
+                class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-cream-100/80"
+                >★★★★★</span
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-ink-900">
+      <div class="mx-auto max-w-6xl px-4 py-12">
+        <div class="grid gap-10 md:grid-cols-3">
+          <div>
+            <p class="font-display text-2xl">Pepper Pop Co.</p>
+            <p class="mt-3 text-sm text-cream-100/75">
+              A brand-inspired demo landing page made with HTML, Tailwind CSS, and
+              vanilla JavaScript.
+            </p>
+          </div>
+
+          <div class="grid gap-3">
+            <p class="text-sm font-semibold text-cream-50">Social</p>
+            <div class="flex flex-wrap gap-2">
+              <a
+                class="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-cream-100/80 hover:bg-white/10 hover:text-cream-50"
+                href="#"
+                >Instagram</a
+              >
+              <a
+                class="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-cream-100/80 hover:bg-white/10 hover:text-cream-50"
+                href="#"
+                >TikTok</a
+              >
+              <a
+                class="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-cream-100/80 hover:bg-white/10 hover:text-cream-50"
+                href="#"
+                >YouTube</a
+              >
+            </div>
+          </div>
+
+          <div>
+            <p class="text-sm font-semibold text-cream-50">Newsletter</p>
+            <p class="mt-2 text-sm text-cream-100/75">
+              Get drops, flavors, and retro vibes—occasionally.
+            </p>
+            <form class="mt-4 flex gap-2" action="#" method="post">
+              <label class="sr-only" for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@domain.com"
+                class="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-cream-50 placeholder:text-cream-100/40 outline-none ring-0 transition focus:border-cream-100/30 focus:bg-white/10"
+              />
+              <button
+                type="button"
+                id="signupBtn"
+                class="shrink-0 rounded-xl bg-maroon-600 px-4 py-2 text-sm font-semibold text-cream-50 shadow-soft ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:bg-maroon-500"
+              >
+                Sign up
+              </button>
+            </form>
+            <p id="signupMsg" class="mt-3 hidden text-xs text-cream-100/70"></p>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 md:flex-row md:items-center md:justify-between">
+          <p class="text-xs text-cream-100/60">
+            © <span id="year"></span> Pepper Pop Co. All rights reserved.
+          </p>
+          <p class="text-xs text-cream-100/60">
+            This is a fan-inspired demo site (not affiliated).
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Lightweight UI behavior: mobile nav, scroll reveals, flavor selector, bubble generator.
+      (function () {
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        function closeMobileMenu() {
+          if (!mobileMenu || !mobileMenuBtn) return;
+          mobileMenu.classList.add("hidden");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+        }
+
+        mobileMenuBtn?.addEventListener("click", () => {
+          mobileMenu?.classList.toggle("hidden");
+          const expanded = !(mobileMenu?.classList.contains("hidden") ?? true);
+          mobileMenuBtn.setAttribute("aria-expanded", String(expanded));
+        });
+
+        mobileMenu?.querySelectorAll("a[href^='#']").forEach((a) => {
+          a.addEventListener("click", closeMobileMenu);
+        });
+
+        // Scroll reveal
+        const revealEls = Array.from(document.querySelectorAll(".reveal"));
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) e.target.classList.add("is-visible");
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+
+        // Flavor selector
+        const flavorData = {
+          classic: {
+            title: "Classic Blend",
+            desc: "A balanced, layered sip: sweet depth, warm spice, bright sparkle.",
+            top: "bright",
+            mid: "sweet",
+            fin: "crisp",
+            chipClass: "bg-maroon-600/60",
+          },
+          cherry: {
+            title: "Cherry Spark",
+            desc: "Bright cherry lift over a warm, spiced base—like neon in a vintage diner.",
+            top: "cherry",
+            mid: "warm",
+            fin: "sparkle",
+            chipClass: "bg-rose-500/60",
+          },
+          vanilla: {
+            title: "Vanilla Drift",
+            desc: "Smooth and mellow with a creamy glide—soft sweetness, clean finish.",
+            top: "soft",
+            mid: "vanilla",
+            fin: "clean",
+            chipClass: "bg-amber-200/40",
+          },
+          spiced: {
+            title: "Pepper Punch",
+            desc: "Extra warm bite up front, balanced by sweet depth and a snappy finish.",
+            top: "spice",
+            mid: "deep",
+            fin: "snap",
+            chipClass: "bg-orange-400/50",
+          },
+        };
+
+        const flavorTitle = document.getElementById("flavorTitle");
+        const flavorDesc = document.getElementById("flavorDesc");
+        const noteTop = document.getElementById("noteTop");
+        const noteMid = document.getElementById("noteMid");
+        const noteFin = document.getElementById("noteFin");
+        const accentChip = document.getElementById("accentChip");
+        const flavorBtns = Array.from(document.querySelectorAll(".flavor-btn"));
+
+        function setFlavor(key) {
+          const f = flavorData[key] ?? flavorData.classic;
+          flavorTitle.textContent = f.title;
+          flavorDesc.textContent = f.desc;
+          noteTop.textContent = f.top;
+          noteMid.textContent = f.mid;
+          noteFin.textContent = f.fin;
+
+          accentChip.className =
+            "mt-1 h-12 w-12 rounded-2xl ring-1 ring-white/10 shadow-soft transition " +
+            f.chipClass;
+
+          flavorBtns.forEach((btn) => {
+            const isActive = btn.dataset.flavor === key;
+            btn.setAttribute("aria-pressed", String(isActive));
+            btn.classList.toggle("bg-white/10", isActive);
+          });
+
+          const panel = document.getElementById("flavorPanel");
+          panel?.classList.remove("animate-popIn");
+          // Re-trigger animation
+          void panel?.offsetWidth;
+          panel?.classList.add("animate-popIn");
+        }
+
+        flavorBtns.forEach((btn) => {
+          btn.addEventListener("click", () => setFlavor(btn.dataset.flavor));
+        });
+
+        // Bubble generator (subtle, CPU-friendly)
+        const bubbleLayer = document.getElementById("bubbleLayer");
+        let bubbleRateMs = 700;
+        let bubbleTimer = null;
+
+        function spawnBubble(count = 1) {
+          if (!bubbleLayer) return;
+          for (let i = 0; i < count; i++) {
+            const b = document.createElement("div");
+            const size = 6 + Math.random() * 22;
+            const left = Math.random() * 100;
+            const top = 64 + Math.random() * 60; // keep bubbles in hero region
+            const opacity = 0.18 + Math.random() * 0.25;
+
+            b.style.left = left + "%";
+            b.style.top = top + "%";
+            b.style.width = size + "px";
+            b.style.height = size + "px";
+            b.style.opacity = String(opacity);
+            b.style.position = "absolute";
+            b.style.borderRadius = "9999px";
+            b.style.border = "1px solid rgba(255,250,240,.35)";
+            b.style.background =
+              "radial-gradient(circle at 30% 30%, rgba(255,250,240,.22), rgba(255,250,240,.06) 55%, rgba(255,250,240,0) 70%)";
+            b.style.filter = "drop-shadow(0 10px 18px rgba(0,0,0,.18))";
+
+            b.className = "animate-bubbleUp";
+            bubbleLayer.appendChild(b);
+            b.addEventListener("animationend", () => b.remove(), { once: true });
+          }
+        }
+
+        function startBubbles() {
+          if (bubbleTimer) clearInterval(bubbleTimer);
+          bubbleTimer = setInterval(() => spawnBubble(1), bubbleRateMs);
+        }
+
+        document.addEventListener("pointermove", () => {
+          bubbleRateMs = 420;
+          startBubbles();
+          window.clearTimeout(window.__bubbleSlowTimeout);
+          window.__bubbleSlowTimeout = window.setTimeout(() => {
+            bubbleRateMs = 700;
+            startBubbles();
+          }, 1200);
+        });
+
+        document.getElementById("burstBtn")?.addEventListener("click", () => {
+          spawnBubble(10);
+        });
+
+        startBubbles();
+
+        // Footer helpers
+        document.getElementById("year").textContent = String(new Date().getFullYear());
+        document.getElementById("signupBtn")?.addEventListener("click", () => {
+          const msg = document.getElementById("signupMsg");
+          msg.textContent = "Signed up! (Demo only—no email was sent anywhere.)";
+          msg.classList.remove("hidden");
+          msg.classList.add("animate-popIn");
+        });
+      })();
+    </script>
+  </body>
+</html>
